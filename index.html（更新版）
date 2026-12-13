@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIVE COVER SONGS at CINDERELLA GIRLS</title>
+<meta name="description" content="デレマスのアイドル・ユニットをランダムに5組抽選、または自分で選んで、それぞれにぴったりなカバー曲を考える非公式ファンサイト。">
+<style>
+:root {
+  --cute: #ef6aa5;
+  --cute-soft: #fdeef5;
+  --cool: #4a90d9;
+  --cool-soft: #eaf3fc;
+  --passion: #f08a3c;
+  --passion-soft: #fdf1e6;
+  --ink: #332b3d;
+  --muted: #8a8199;
+  --bg: #fdfaf6;
+  --card: #ffffff;
+  --line: #f0e6da;
+  --accent: #c14e8c;
+  --shadow: 0 10px 32px rgba(84, 62, 110, .08);
+  --shadow-sm: 0 3px 14px rgba(84, 62, 110, .06);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  background:
+    radial-gradient(560px 320px at 12% -60px, rgba(239, 106, 165, .16), transparent 70%),
+    radial-gradient(560px 320px at 50% -90px, rgba(74, 144, 217, .14), transparent 70%),
+    radial-gradient(560px 320px at 88% -60px, rgba(240, 138, 60, .16), transparent 70%),
+    var(--bg);
+  min-height: 100dvh;
+}
+button { -webkit-tap-highlight-color: transparent; }
+
+/* ===== ヒーロー ===== */
+.hero { text-align: center; padding: 52px 16px 6px; position: relative; }
+.hero::before, .hero::after {
+  position: absolute; color: #f2c14e; pointer-events: none;
+  text-shadow: 0 0 14px rgba(242, 193, 78, .75);
+}
+.hero::before { content: "✦"; top: 34px; left: calc(50% - 168px); font-size: 15px; opacity: .85; }
+.hero::after { content: "✦"; top: 88px; left: calc(50% + 150px); font-size: 11px; opacity: .7; }
+.eyebrow {
+  margin: 0 0 14px; font-size: 11px; font-weight: 700;
+  letter-spacing: .34em; color: var(--muted); text-indent: .34em;
+}
+.rings { display: flex; justify-content: center; margin-bottom: 16px; }
+.ring {
+  width: 50px; height: 50px; border-radius: 50%;
+  border: 6px solid; margin: 0 -8px; background: transparent;
+}
+.ring-cute { border-color: var(--cute); box-shadow: 0 0 18px rgba(239, 106, 165, .45); }
+.ring-cool { border-color: var(--cool); box-shadow: 0 0 18px rgba(74, 144, 217, .45); }
+.ring-passion { border-color: var(--passion); box-shadow: 0 0 18px rgba(240, 138, 60, .45); }
+h1 { margin: 0 0 6px; font-weight: 800; }
+.title-main {
+  display: block; font-size: clamp(28px, 6.4vw, 46px);
+  letter-spacing: .06em; line-height: 1.15;
+  background: linear-gradient(92deg, #d84f8f 0%, #7a5fa8 52%, #3f7fc4 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.title-rule {
+  display: block; width: 148px; height: 4px; border-radius: 999px;
+  margin: 14px auto 12px;
+  background: linear-gradient(90deg, var(--cute) 0 33%, var(--cool) 33% 66%, var(--passion) 66% 100%);
+}
+.title-sub {
+  display: block; font-size: clamp(12px, 3vw, 15px); font-weight: 700;
+  color: var(--muted); letter-spacing: .42em; text-indent: .42em;
+}
+.lead { color: var(--muted); font-size: 14.5px; margin: 16px 0 26px; }
+.controls { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.segmented {
+  display: inline-flex; background: rgba(255, 255, 255, .85);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+.seg {
+  border: 0; background: transparent; padding: 8px 18px; border-radius: 999px;
+  font-size: 15px; cursor: pointer; color: var(--muted); font-family: inherit;
+  transition: background .18s, color .18s;
+}
+.seg.active { background: var(--ink); color: #fff; font-weight: 700; }
+.draw-btn {
+  border: 0; cursor: pointer; font-family: inherit;
+  background: linear-gradient(92deg, var(--cute), #f2766b 55%, var(--passion));
+  color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .08em;
+  padding: 15px 46px; border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(239, 106, 165, .38);
+  transition: transform .15s, box-shadow .15s;
+}
+.draw-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(239, 106, 165, .42); }
+.draw-btn:active { transform: translateY(1px); }
+.pool-note { color: var(--muted); font-size: 12.5px; margin: 0; letter-spacing: .04em; }
+
+/* ===== カード ===== */
+main { max-width: 840px; margin: 0 auto; padding: 28px 16px 44px; }
+.cards { display: grid; gap: 18px; }
+.card {
+  background: var(--card); border: 1px solid rgba(240, 230, 218, .8);
+  border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow);
+}
+.card-head { display: flex; align-items: flex-start; gap: 13px; }
+.card-num {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #a493b8, #7d6f96);
+  box-shadow: var(--shadow-sm);
+}
+.card-num.cute { background: linear-gradient(135deg, #f58ab8, var(--cute)); box-shadow: 0 6px 16px rgba(239, 106, 165, .4); }
+.card-num.cool { background: linear-gradient(135deg, #6aa9e4, var(--cool)); box-shadow: 0 6px 16px rgba(74, 144, 217, .4); }
+.card-num.passion { background: linear-gradient(135deg, #f5a65e, var(--passion)); box-shadow: 0 6px 16px rgba(240, 138, 60, .4); }
+.card-title { flex: 1; min-width: 0; padding-top: 1px; }
+.card-name { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: .02em; }
+.card-sub { color: var(--muted); font-size: 12.5px; margin: 2px 0 0; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  border-radius: 999px; padding: 2px 10px; margin-left: 9px; vertical-align: 3px;
+  letter-spacing: .06em;
+}
+.badge.cute { background: var(--cute-soft); color: #d84f8f; }
+.badge.cool { background: var(--cool-soft); color: #3573b8; }
+.badge.passion { background: var(--passion-soft); color: #d96f22; }
+.badge.unit { background: #f1ecf7; color: #7a5fa8; }
+.card-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.reroll, .pick-btn {
+  border: 1px solid var(--line); background: #fff; cursor: pointer;
+  border-radius: 999px; padding: 7px 15px; font-size: 13px; font-family: inherit;
+  color: var(--muted); white-space: nowrap; transition: all .15s;
+}
+.reroll:hover { color: var(--ink); border-color: #d8cbb8; }
+.pick-btn { color: var(--accent); border-color: #f3cfe0; font-weight: 700; }
+.pick-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+.song-row { display: flex; gap: 16px; margin-top: 16px; }
+.jacket {
+  flex: 0 0 auto; width: 88px; height: 88px; border-radius: 16px;
+  background: linear-gradient(145deg, #faf1e8, #f3e9f4);
+  display: grid; place-items: center; overflow: hidden;
+  color: var(--muted); font-size: 11px; text-align: center; letter-spacing: .08em;
+  box-shadow: inset 0 0 0 1px rgba(240, 230, 218, .9);
+}
+.jacket img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fields { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.field { position: relative; }
+.field label {
+  display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  margin-bottom: 4px; letter-spacing: .1em;
+}
+.field input, .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 13px;
+  padding: 11px 14px; font-size: 16px; font-family: inherit; background: #fffdfa;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { resize: vertical; min-height: 44px; font-size: 15px; }
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: var(--cute);
+  box-shadow: 0 0 0 3px rgba(239, 106, 165, .18);
+}
+.apple-link { font-size: 12px; }
+.apple-link a { color: var(--cool); text-decoration: none; font-weight: 600; }
+.apple-link a:hover { text-decoration: underline; }
+.hint-row { margin-top: 12px; display: flex; gap: 10px; align-items: center; }
+.hint-btn {
+  border: 0; background: none; cursor: pointer; font-family: inherit;
+  color: var(--accent); font-size: 13px; padding: 0; font-weight: 600;
+}
+.hint-btn::before { content: "✦ "; color: #f2c14e; }
+.hint-text { font-size: 13px; color: var(--muted); }
+
+/* ===== 曲検索サジェスト ===== */
+.suggest {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(84, 62, 110, .18);
+  margin-top: 6px; max-height: 330px; overflow: auto; display: none;
+}
+.suggest.open { display: block; }
+.suggest-item {
+  display: flex; gap: 11px; align-items: center; width: 100%;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  padding: 10px 13px; font-family: inherit;
+}
+.suggest-item:hover, .suggest-item.selected { background: var(--cute-soft); }
+.suggest-item img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #f6efe6; }
+.suggest-title { font-weight: 700; font-size: 15px; }
+.suggest-artist { color: var(--muted); font-size: 13px; }
+.suggest-msg { padding: 13px; color: var(--muted); font-size: 14px; }
+.suggest-msg button { font-family: inherit; cursor: pointer; }
+
+/* ===== まとめシート ===== */
+.sheet {
+  margin-top: 34px; border-radius: 24px; padding: 26px 28px;
+  color: #f6f1fa; position: relative; overflow: hidden;
+  background:
+    radial-gradient(420px 200px at 8% -40px, rgba(239, 106, 165, .34), transparent 70%),
+    radial-gradient(420px 200px at 52% -70px, rgba(74, 144, 217, .3), transparent 70%),
+    radial-gradient(420px 200px at 94% -40px, rgba(240, 138, 60, .32), transparent 70%),
+    linear-gradient(160deg, #3a3049, #2b2438);
+  box-shadow: 0 18px 42px rgba(43, 36, 56, .3);
+}
+.sheet::before {
+  content: "✦"; position: absolute; top: 16px; right: 24px;
+  color: #f2c14e; font-size: 14px; text-shadow: 0 0 14px rgba(242, 193, 78, .8);
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; }
+.sheet-head h2 { margin: 0; font-size: 17px; letter-spacing: .14em; }
+.progress { color: #cfc4de; margin: 0; font-weight: 700; letter-spacing: .08em; }
+.sheet-list { margin: 16px 0 20px; padding-left: 22px; display: grid; gap: 12px; }
+.sheet-list li::marker { color: #f2c14e; font-weight: 800; }
+.sheet-list .who { font-weight: 800; }
+.sheet-list .song { font-weight: 700; color: #ffd9ea; }
+.sheet-list .empty { color: #a99bbe; }
+.sheet-list .reason { color: #cfc4de; font-size: 14px; }
+.sheet-list a { color: #a9cdf2; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.sheet-actions button, .x-share {
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08);
+  cursor: pointer; font-family: inherit; border-radius: 999px;
+  padding: 10px 22px; font-size: 15px; font-weight: 700;
+  color: #fff; text-decoration: none; display: inline-block; transition: background .15s;
+}
+.sheet-actions button:hover, .x-share:hover { background: rgba(255, 255, 255, .18); }
+.sheet-note { color: #a99bbe; font-size: 12px; margin: 14px 0 0; }
+
+footer {
+  max-width: 840px; margin: 0 auto; padding: 0 20px 44px;
+  color: var(--muted); font-size: 12px; text-align: center;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 11px 24px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 70;
+  box-shadow: 0 12px 30px rgba(43, 36, 56, .3); max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== 自分で選ぶピッカー ===== */
+body.picker-open { overflow: hidden; }
+.picker-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(43, 36, 56, .48);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.picker-overlay[hidden] { display: none; }
+.picker {
+  background:
+    radial-gradient(380px 160px at 10% -50px, rgba(239, 106, 165, .16), transparent 70%),
+    radial-gradient(380px 160px at 90% -50px, rgba(240, 138, 60, .16), transparent 70%),
+    #fff;
+  border-radius: 24px; width: 100%; max-width: 560px;
+  max-height: calc(100dvh - 32px); display: flex; flex-direction: column;
+  padding: 22px; box-shadow: 0 24px 56px rgba(43, 36, 56, .32);
+}
+.picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.picker-head h2 { margin: 0; font-size: 19px; letter-spacing: .04em; }
+.picker-close {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; cursor: pointer;
+  font-size: 20px; line-height: 1; color: var(--muted); font-family: inherit;
+}
+.picker-note { color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+.picker-search input {
+  width: 100%; border: 1px solid var(--line); border-radius: 14px;
+  padding: 13px 15px; font-size: 16px; font-family: inherit; background: #fffdfa;
+}
+.picker-search input:focus {
+  outline: none; border-color: var(--cute);
+  box-shadow: 0 0 0 3px rgba(239, 106, 165, .18);
+}
+.picker-filter { align-self: flex-start; margin-top: 13px; }
+.picker-filter .seg { padding: 7px 16px; font-size: 14px; }
+.picker-count { color: var(--muted); font-size: 13px; margin: 11px 0 7px; letter-spacing: .04em; }
+.picker-list {
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: grid; gap: 7px; padding-right: 2px;
+}
+.picker-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+  border: 1px solid var(--line); border-radius: 15px; background: rgba(255, 255, 255, .9);
+  padding: 11px 15px; min-height: 54px; transition: border-color .15s, background .15s;
+}
+.picker-item:hover:not(.disabled) { border-color: var(--cute); background: var(--cute-soft); }
+.picker-item.disabled { opacity: .45; cursor: not-allowed; background: #faf6f0; }
+.picker-item-main { min-width: 0; display: grid; gap: 1px; }
+.picker-item-name { font-weight: 800; font-size: 16px; }
+.picker-item-name .badge { margin-left: 6px; }
+.picker-item-sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.picker-state { flex: 0 0 auto; font-size: 11px; font-weight: 700; text-align: right; max-width: 38%; }
+.picker-state.current { color: var(--accent); }
+.picker-state.conflict { color: #b3543c; }
+.picker-empty { color: var(--muted); font-size: 14px; padding: 18px 4px; margin: 0; }
+
+@media (max-width: 560px) {
+  .hero { padding-top: 42px; }
+  .hero::before { left: calc(50% - 142px); }
+  .hero::after { left: calc(50% + 126px); }
+  .ring { width: 44px; height: 44px; border-width: 5px; }
+  .song-row { flex-direction: column; }
+  .jacket { width: 72px; height: 72px; }
+  .seg { padding: 8px 13px; font-size: 14px; }
+  .card { padding: 18px; border-radius: 20px; }
+  .card-name { font-size: 18px; }
+  .reroll, .pick-btn { padding: 7px 11px; font-size: 12px; }
+  .sheet { padding: 22px 20px; border-radius: 22px; }
+  .picker-overlay { align-items: flex-end; padding: 0; }
+  .picker {
+    max-width: none; max-height: 92dvh;
+    border-radius: 24px 24px 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ===== みんなの選曲集計 ===== */
+.stats-box {
+  margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px;
+}
+.stats-box[hidden] { display: none; }
+.stats-title {
+  margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+  color: var(--accent);
+}
+.stats-title::before { content: "✦ "; color: #f2c14e; }
+.stats-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.stats-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: 13px;
+}
+.stats-song { min-width: 0; overflow-wrap: anywhere; }
+.stats-count {
+  flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--muted);
+  background: var(--cute-soft, #fdeef5); border-radius: 999px; padding: 2px 9px;
+}
+.record-row { margin-top: 16px; }
+.record-row[hidden] { display: none; }
+.record-btn {
+  width: 100%; border: 0; cursor: pointer; font-family: inherit;
+  border-radius: 999px; padding: 13px 22px; font-size: 15px; font-weight: 800;
+  color: #fff; background: linear-gradient(90deg, #f06ba8, #8b6fd8 55%, #4a90d9);
+  box-shadow: 0 8px 22px rgba(139, 111, 216, .35); transition: opacity .15s, filter .15s;
+}
+.record-btn:hover:not(:disabled) { filter: brightness(1.07); }
+.record-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.record-note { color: #a99bbe; font-size: 12px; margin: 9px 2px 0; line-height: 1.6; }
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Ccircle cx='25' cy='30' r='20' fill='none' stroke='%23f06ba8' stroke-width='7'/%3E%3Ccircle cx='50' cy='30' r='20' fill='none' stroke='%234a90d9' stroke-width='7'/%3E%3Ccircle cx='75' cy='30' r='20' fill='none' stroke='%23f08a3c' stroke-width='7'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">UNOFFICIAL FAN SITE</p>
+  <div class="rings" aria-hidden="true">
+    <span class="ring ring-cute"></span>
+    <span class="ring ring-cool"></span>
+    <span class="ring ring-passion"></span>
+  </div>
+  <h1><span class="title-main">FIVE COVER SONGS</span><span class="title-rule" aria-hidden="true"></span><span class="title-sub">at CINDERELLA GIRLS</span></h1>
+  <p class="lead">アイドル単体とユニットの中から、ランダムに5組。<br>各枠の「自分で選ぶ」から好きな組を選ぶこともできるよ。<br>それぞれに「この曲をカバーしてほしい」を考えてみよう。</p>
+
+  <div class="controls">
+    <div class="segmented" role="group" aria-label="抽選モード">
+      <button type="button" data-mode="mix" class="seg active">おまかせ</button>
+      <button type="button" data-mode="solo" class="seg">ソロだけ</button>
+      <button type="button" data-mode="unit" class="seg">ユニットだけ</button>
+    </div>
+    <button type="button" id="drawBtn" class="draw-btn">5組を抽選する</button>
+    <p class="pool-note" id="poolNote"></p>
+  </div>
+</header>
+
+<main>
+  <section id="cards" class="cards" aria-live="polite"></section>
+
+  <section class="sheet" id="sheet">
+    <div class="sheet-head">
+      <h2>まとめシート</h2>
+      <p class="progress" id="progress">0 / 5 曲</p>
+    </div>
+    <ol class="sheet-list" id="sheetList"></ol>
+    <div class="sheet-actions">
+      <button type="button" id="pngBtn">PNG画像を保存</button>
+      <button type="button" id="copyBtn">テキストをコピー</button>
+      <a id="xShare" class="x-share" href="#" target="_blank" rel="noopener">Xでシェア</a>
+    </div>
+    <div class="record-row" id="recordRow" hidden>
+      <button type="button" id="recordBtn" class="record-btn" disabled>この5組をみんなの集計に記録する</button>
+      <p class="record-note">押した時だけ、組の名前と選んだ曲名・アーティスト名を匿名で送信します。個人情報は送りません。各カードに「みんなの選曲」が表示されます。</p>
+    </div>
+    <p class="sheet-note">ジャケット画像はApple Musicの販促素材です。各曲のリンクからApple Musicで聴けます。</p>
+  </section>
+</main>
+
+<footer>
+  <p>本サイトは非公式のファンサイトです。『アイドルマスター シンデレラガールズ』および登場キャラクターの権利はバンダイナムコエンターテインメントに帰属します。公式素材（イラスト・ロゴ）は使用していません。</p>
+  <p>曲検索にはAppleのiTunes Search APIを利用しています。</p>
+</footer>
+
+<div class="picker-overlay" id="pickerOverlay" hidden>
+  <div class="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="picker-head">
+      <h2 id="pickerTitle">自分で選ぶ</h2>
+      <button type="button" class="picker-close" id="pickerClose" aria-label="閉じる">×</button>
+    </div>
+    <p class="picker-note" id="pickerNote">入力済みの曲はそのまま残ります。他の枠で使われているアイドルを含む組は選べません。</p>
+    <div class="picker-search">
+      <input id="pickerInput" type="search" autocomplete="off" placeholder="アイドル名・ユニット名・メンバー名で検索">
+    </div>
+    <div class="segmented picker-filter" role="group" aria-label="候補の絞り込み">
+      <button type="button" data-picker-filter="all" class="seg active">すべて</button>
+      <button type="button" data-picker-filter="solo" class="seg">ソロ</button>
+      <button type="button" data-picker-filter="unit" class="seg">ユニット</button>
+    </div>
+    <p class="picker-count" id="pickerCount"></p>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// 自動生成: scripts/build-data.js（元データは data-src/*.json）
+window.IDOLS = [{"name":"相川千夏","type":"cool"},{"name":"愛野渚","type":"passion"},{"name":"相原雪乃","type":"cute"},{"name":"相葉夕美","type":"passion"},{"name":"赤城みりあ","type":"passion"},{"name":"赤西瑛梨華","type":"cute"},{"name":"浅野風香","type":"cute"},{"name":"浅利七海","type":"cool"},{"name":"アナスタシア","type":"cool"},{"name":"安部菜々","type":"cute"},{"name":"綾瀬穂乃香","type":"cool"},{"name":"荒木比奈","type":"cool"},{"name":"有浦柑奈","type":"cute"},{"name":"安斎都","type":"cute"},{"name":"五十嵐響子","type":"cute"},{"name":"池袋晶葉","type":"cute"},{"name":"伊集院惠","type":"cool"},{"name":"一ノ瀬志希","type":"cute"},{"name":"市原仁奈","type":"passion"},{"name":"イヴ・サンタクロース","type":"passion"},{"name":"今井加奈","type":"cute"},{"name":"井村雪菜","type":"cute"},{"name":"上田鈴帆","type":"passion"},{"name":"氏家むつみ","type":"cool"},{"name":"梅木音葉","type":"cool"},{"name":"江上椿","type":"cute"},{"name":"衛藤美紗希","type":"passion"},{"name":"海老原菜帆","type":"passion"},{"name":"及川雫","type":"passion"},{"name":"大石泉","type":"cool"},{"name":"太田優","type":"cute"},{"name":"大槻唯","type":"passion"},{"name":"大西由里子","type":"cute"},{"name":"大沼くるみ","type":"cute"},{"name":"大原みちる","type":"cute"},{"name":"岡崎泰葉","type":"cool"},{"name":"緒方智絵里","type":"cute"},{"name":"奥山沙織","type":"cute"},{"name":"乙倉悠貴","type":"cute"},{"name":"片桐早苗","type":"passion"},{"name":"上条春菜","type":"cool"},{"name":"神谷奈緒","type":"cool"},{"name":"川島瑞樹","type":"cool"},{"name":"神崎蘭子","type":"cool"},{"name":"岸部彩華","type":"cool"},{"name":"喜多日菜子","type":"passion"},{"name":"北川真尋","type":"passion"},{"name":"喜多見柚","type":"passion"},{"name":"木場真奈美","type":"cool"},{"name":"木村夏樹","type":"passion"},{"name":"キャシー・グラハム","type":"passion"},{"name":"桐野アヤ","type":"cool"},{"name":"桐生つかさ","type":"cool"},{"name":"日下部若葉","type":"cute"},{"name":"工藤忍","type":"cute"},{"name":"クラリス","type":"cute"},{"name":"栗原ネネ","type":"cute"},{"name":"黒川千秋","type":"cool"},{"name":"黒埼ちとせ","type":"cute"},{"name":"ケイト","type":"cool"},{"name":"古賀小春","type":"cute"},{"name":"輿水幸子","type":"cute"},{"name":"小関麗奈","type":"passion"},{"name":"小早川紗枝","type":"cute"},{"name":"小日向美穂","type":"cute"},{"name":"小松伊吹","type":"passion"},{"name":"小室千奈美","type":"cool"},{"name":"西園寺琴歌","type":"cute"},{"name":"財前時子","type":"passion"},{"name":"斉藤洋子","type":"passion"},{"name":"冴島清美","type":"passion"},{"name":"榊原里美","type":"cute"},{"name":"鷺沢文香","type":"cool"},{"name":"佐久間まゆ","type":"cute"},{"name":"櫻井桃華","type":"cute"},{"name":"佐々木千枝","type":"cool"},{"name":"佐城雪美","type":"cool"},{"name":"佐藤心","type":"passion"},{"name":"沢田麻理菜","type":"passion"},{"name":"椎名法子","type":"cute"},{"name":"塩見周子","type":"cool"},{"name":"篠原礼","type":"cool"},{"name":"渋谷凛","type":"cool"},{"name":"島村卯月","type":"cute"},{"name":"首藤葵","type":"passion"},{"name":"白菊ほたる","type":"cute"},{"name":"白坂小梅","type":"cool"},{"name":"白雪千夜","type":"cute"},{"name":"城ヶ崎美嘉","type":"passion"},{"name":"城ヶ崎莉嘉","type":"passion"},{"name":"杉坂海","type":"passion"},{"name":"涼宮星花","type":"cute"},{"name":"砂塚あきら","type":"cool"},{"name":"関裕美","type":"cute"},{"name":"瀬名詩織","type":"cool"},{"name":"仙崎恵磨","type":"passion"},{"name":"相馬夏美","type":"passion"},{"name":"高垣楓","type":"cool"},{"name":"高橋礼子","type":"cool"},{"name":"鷹富士茄子","type":"cool"},{"name":"高峯のあ","type":"cool"},{"name":"高森藍子","type":"passion"},{"name":"多田李衣菜","type":"cool"},{"name":"橘ありす","type":"cool"},{"name":"月宮雅","type":"cute"},{"name":"辻野あかり","type":"cute"},{"name":"土屋亜子","type":"passion"},{"name":"東郷あい","type":"cool"},{"name":"十時愛梨","type":"passion"},{"name":"道明寺歌鈴","type":"cute"},{"name":"長富蓮実","type":"cute"},{"name":"中野有香","type":"cute"},{"name":"ナターリア","type":"passion"},{"name":"並木芽衣子","type":"passion"},{"name":"成宮由愛","type":"cool"},{"name":"南条光","type":"passion"},{"name":"難波笑美","type":"passion"},{"name":"西川保奈美","type":"cool"},{"name":"西島櫂","type":"passion"},{"name":"新田美波","type":"cool"},{"name":"二宮飛鳥","type":"cool"},{"name":"丹羽仁美","type":"cute"},{"name":"野々村そら","type":"passion"},{"name":"服部瞳子","type":"cool"},{"name":"浜川愛結奈","type":"passion"},{"name":"浜口あやめ","type":"passion"},{"name":"早坂美玲","type":"cute"},{"name":"速水奏","type":"cool"},{"name":"原田美世","type":"cute"},{"name":"柊志乃","type":"cool"},{"name":"久川凪","type":"passion"},{"name":"久川颯","type":"cool"},{"name":"日野茜","type":"passion"},{"name":"姫川友紀","type":"passion"},{"name":"兵藤レナ","type":"cute"},{"name":"福山舞","type":"cute"},{"name":"藤居朋","type":"cool"},{"name":"藤本里奈","type":"cute"},{"name":"藤原肇","type":"cool"},{"name":"双葉杏","type":"cute"},{"name":"古澤頼子","type":"cool"},{"name":"ヘレン","type":"cool"},{"name":"北条加蓮","type":"cool"},{"name":"星輝子","type":"passion"},{"name":"堀裕子","type":"passion"},{"name":"本田未央","type":"passion"},{"name":"前川みく","type":"cute"},{"name":"槙原志保","type":"passion"},{"name":"松尾千鶴","type":"cool"},{"name":"松永涼","type":"cool"},{"name":"松原早耶","type":"cute"},{"name":"松本沙理奈","type":"cool"},{"name":"松山久美子","type":"passion"},{"name":"的場梨沙","type":"passion"},{"name":"間中美里","type":"cute"},{"name":"真鍋いつき","type":"passion"},{"name":"水木聖來","type":"cool"},{"name":"水野翠","type":"cool"},{"name":"水本ゆかり","type":"cute"},{"name":"三船美優","type":"cool"},{"name":"三村かな子","type":"cute"},{"name":"宮本フレデリカ","type":"cute"},{"name":"三好紗南","type":"passion"},{"name":"向井拓海","type":"passion"},{"name":"棟方愛海","type":"cute"},{"name":"村上巴","type":"passion"},{"name":"村松さくら","type":"cute"},{"name":"メアリー・コクラン","type":"passion"},{"name":"望月聖","type":"cool"},{"name":"持田亜里沙","type":"cute"},{"name":"桃井あずき","type":"cute"},{"name":"森久保乃々","type":"cool"},{"name":"諸星きらり","type":"passion"},{"name":"楊菲菲","type":"cute"},{"name":"八神マキノ","type":"cool"},{"name":"矢口美羽","type":"passion"},{"name":"柳清良","type":"cute"},{"name":"柳瀬美由紀","type":"cute"},{"name":"大和亜季","type":"cool"},{"name":"結城晴","type":"cool"},{"name":"遊佐こずえ","type":"cute"},{"name":"夢見りあむ","type":"passion"},{"name":"横山千佳","type":"cute"},{"name":"吉岡沙紀","type":"cool"},{"name":"依田芳乃","type":"passion"},{"name":"ライラ","type":"cool"},{"name":"龍崎薫","type":"passion"},{"name":"若林智香","type":"passion"},{"name":"脇山珠美","type":"cool"},{"name":"和久井留美","type":"cool"}];
+window.UNITS = [{"members":["島村卯月","渋谷凛","本田未央"],"name":"ニュージェネレーションズ"},{"members":["福山舞","柳瀬美由紀","櫻井桃華","横山千佳","大沼くるみ","日下部若葉","古賀小春","佐々木千枝","橘ありす","佐城雪美","成宮由愛","龍崎薫","赤城みりあ","小関麗奈","的場梨沙","市原仁奈","メアリー・コクラン","南条光","遊佐こずえ","浅利七海"],"name":"L.M.B.G"},{"members":["島村卯月","小日向美穂","五十嵐響子"],"name":"P.C.S."},{"members":["木村夏樹","多田李衣菜"],"name":"Rock the Beat"},{"members":["双葉杏","諸星きらり"],"name":"HappyHappyTwin"},{"members":["本田未央","日野茜","高森藍子"],"name":"ポジティブパッション"},{"members":["早坂美玲","森久保乃々","星輝子"],"name":"Individuals"},{"members":["堀裕子","片桐早苗","及川雫"],"name":"セクシーギルティ"},{"members":["中野有香","水本ゆかり","椎名法子"],"name":"メロウ・イエロー"},{"members":["二宮飛鳥","神崎蘭子"],"name":"ダークイルミネイト"},{"members":["城ヶ崎美嘉","城ヶ崎莉嘉"],"name":"ファミリアツイン"},{"members":["渋谷凛","神谷奈緒","北条加蓮"],"name":"Triad Primus"},{"members":["小早川紗枝","塩見周子"],"name":"羽衣小町"},{"members":["向井拓海","藤本里奈"],"name":"ノーティギャルズ"},{"members":["佐藤心","安部菜々"],"name":"しゅがしゅが☆み～ん"},{"members":["宮本フレデリカ","一ノ瀬志希"],"name":"レイジー・レイジー"},{"members":["高垣楓","速水奏"],"name":"ミステリアスアイズ"},{"members":["松永涼","白坂小梅"],"name":"エルドリッチ・ロアテラー"},{"members":["藤原肇","依田芳乃"],"name":"山紫水明"},{"members":["浜口あやめ","道明寺歌鈴","脇山珠美"],"name":"可惜夜月"},{"members":["上条春菜","荒木比奈"],"name":"サイバーグラス"},{"members":["黒埼ちとせ","白雪千夜"],"name":"VelvetRose"},{"members":["久川凪","久川颯"],"name":"miroir"},{"members":["一ノ瀬志希","二宮飛鳥"],"name":"Dimension-3"},{"members":["関裕美","森久保乃々","白菊ほたる"],"name":"ワンステップス"},{"members":["城ヶ崎美嘉","大槻唯","藤本里奈"],"name":"セクシーギャルズ"},{"members":["新田美波","速水奏"],"name":"デア・アウローラ"},{"members":["佐久間まゆ","喜多日菜子"],"name":"ドリームアウェイ"},{"members":["鷹富士茄子","白菊ほたる"],"name":"ミスフォーチュン"},{"members":["川島瑞樹","村上巴"],"name":"フォーリンシーサイド"},{"members":["的場梨沙","結城晴"],"name":"ビートシューター"},{"members":["神谷奈緒","安部菜々","荒木比奈"],"name":"虹色ドリーマー"},{"members":["道明寺歌鈴","高森藍子"],"name":"インディゴ・ベル"},{"members":["緒方智絵里","依田芳乃","遊佐こずえ","佐城雪美"],"name":"Sonoritia"},{"members":["松永涼","大和亜季","中野有香","姫川友紀","前川みく"],"name":"Ember last"},{"members":["南条光","小関麗奈"],"name":"ヒーローヴァーサス"},{"members":["輿水幸子","白坂小梅","星輝子"],"name":"カワイイボクと142's"},{"members":["関裕美","赤城みりあ","櫻井桃華","相葉夕美","宮本フレデリカ"],"name":"Caper Parade"},{"members":["村上巴","的場梨沙","小関麗奈","藤本里奈","向井拓海"],"name":"BAD BEASTS"},{"members":["南条光","脇山珠美","結城晴","上条春菜","片桐早苗"],"name":"バーニング・バスターズ"},{"members":["棟方愛海","遊佐こずえ","佐々木千枝","橘ありす","龍崎薫","市原仁奈"],"name":"キュリオスター"},{"members":["白坂小梅","辻野あかり","道明寺歌鈴","佐久間まゆ","小日向美穂"],"name":"Merry Terrors"},{"members":["ナターリア","喜多見柚","及川雫","城ヶ崎莉嘉","浜口あやめ"],"name":"Bom Dia"},{"members":["水本ゆかり","小早川紗枝"],"name":"Rêve Pur"},{"members":["桐生つかさ","三船美優","星輝子","藤原肇"],"name":"Flamme Martini"},{"members":["渋谷凛","白雪千夜","松永涼"],"name":"Sirius Chord"},{"members":["神崎蘭子","黒埼ちとせ"],"name":"Fortuna Regina"},{"members":["本田未央","結城晴","ナターリア"],"name":"Threat Sign"},{"members":["砂塚あきら","早坂美玲","堀裕子","多田李衣菜","二宮飛鳥"],"name":"ラピエサージュ"},{"members":["島村卯月","宮本フレデリカ","喜多日菜子"],"name":"A Mi Manera"},{"members":["遊佐こずえ","双葉杏"],"name":"ららりる"},{"members":["西園寺琴歌","白菊ほたる","高森藍子","五十嵐響子","水本ゆかり"],"name":"festa felice"},{"members":["八神マキノ","速水奏","北条加蓮","荒木比奈"],"name":"∫nTegrαl"},{"members":["日野茜","堀裕子"],"name":"サイキックヒーツ"},{"members":["鷺沢文香","佐城雪美","鷹富士茄子","小早川紗枝","藤原肇"],"name":"夕星灯"},{"members":["久川颯","乙倉悠貴"],"name":"Sola-iris"},{"members":["浅利七海","前川みく","市原仁奈","棟方愛海","龍崎薫"],"name":"まりんぱ"},{"members":["依田芳乃","白坂小梅"],"name":"かくりよがたり"},{"members":["辻野あかり","砂塚あきら","夢見りあむ"],"name":"#UNICUS"},{"members":["佐藤心","及川雫","諸星きらり"],"name":"Fav+rica"},{"members":["大和亜季","村上巴","片桐早苗"],"name":"ガンズパーティー"},{"members":["小日向美穂","藤原肇"],"name":"フェアリーテイル＊マイテイル"},{"members":["脇山珠美","星輝子","小関麗奈"],"name":"SOUL LEATHERS"},{"members":["望月聖","佐久間まゆ","緒方智絵里","依田芳乃","高森藍子"],"name":"ephemera"},{"members":["西園寺琴歌","相葉夕美"],"name":"FIORENTINE"},{"members":["浅利七海","安部菜々","前川みく"],"name":"はぴのす"},{"members":["桐生つかさ","大槻唯","八神マキノ"],"name":"RubyCountess"},{"members":["森久保乃々","久川凪"],"name":"なの・くらうん"},{"members":["早坂美玲","砂塚あきら"],"name":"My-Style Revo"},{"members":["北条加蓮","速水奏"],"name":"モノクロームリリィ"},{"members":["喜多見柚","椎名法子","棟方愛海"],"name":"LINK-RING"},{"members":["ライラ","古賀小春","喜多日菜子","双葉杏","森久保乃々"],"name":"ファブラ・ファリオ"},{"members":["速水奏","宮本フレデリカ"],"name":"FrenchKisS"},{"members":["大石泉","乙倉悠貴","多田李衣菜","水本ゆかり","神谷奈緒"],"name":"プロローグノーツ"},{"members":["イヴ・サンタクロース","西園寺琴歌","島村卯月","高森藍子","新田美波"],"name":"Innocent Drops"},{"members":["鷺沢文香","鷹富士茄子"],"name":"星纏天女"},{"members":["夢見りあむ","双葉杏"],"name":"リアンコリック"},{"members":["一ノ瀬志希","黒埼ちとせ"],"name":"MedeN"},{"members":["二宮飛鳥","白雪千夜"],"name":"XENOЯOS"},{"members":["望月聖","イヴ・サンタクロース"],"name":"Merry Bell"},{"members":["道明寺歌鈴","鷹富士茄子","城ヶ崎莉嘉","川島瑞樹","アナスタシア"],"name":"＼ゴライコー！／"},{"members":["中野有香","三村かな子","大和亜季","前川みく","久川凪"],"name":"天真飯店"},{"members":["速水奏","塩見周子","城ヶ崎美嘉","宮本フレデリカ","一ノ瀬志希"],"name":"LiPPS"},{"members":["新田美波","鷺沢文香","橘ありす","高森藍子","相葉夕美"],"name":"アインフェリア"},{"members":["向井拓海","藤本里奈","松永涼","大和亜季","木村夏樹"],"name":"炎陣"},{"members":["佐久間まゆ","北条加蓮","小日向美穂","多田李衣菜","緒方智絵里"],"name":"Masque:rade"},{"members":["川島瑞樹","日野茜","堀裕子","上田鈴帆","難波笑美"],"name":"サマプリ"},{"members":["高垣楓","佐藤心","三船美優","安部菜々","片桐早苗"],"name":"宵乙女"},{"members":["三村かな子","十時愛梨","森久保乃々","椎名法子","及川雫"],"name":"Sweetches"},{"members":["依田芳乃","小早川紗枝","道明寺歌鈴","浜口あやめ","脇山珠美"],"name":"春霞"},{"members":["アナスタシア","神谷奈緒","中野有香","前川みく","星輝子"],"name":"NEX-US"},{"members":["五十嵐響子","乙倉悠貴","水本ゆかり","諸星きらり","姫川友紀"],"name":"Love Yell"},{"members":["双葉杏","城ヶ崎莉嘉","二宮飛鳥","白坂小梅","早坂美玲"],"name":"LittlePOPS"},{"members":["島村卯月","安部菜々","双葉杏","小日向美穂","前川みく"],"name":"C5"},{"members":["神崎蘭子","高垣楓","新田美波","渋谷凛","多田李衣菜"],"name":"蒼の楽団"},{"members":["本田未央","城ヶ崎莉嘉","城ヶ崎美嘉","赤城みりあ","諸星きらり"],"name":"トロピカル☆スターズ"},{"members":["緒方智絵里","輿水幸子","佐久間まゆ","三村かな子","小早川紗枝"],"name":"サクヤヒメ"},{"members":["アナスタシア","川島瑞樹","北条加蓮","白坂小梅","神谷奈緒"],"name":"Caskets"},{"members":["日野茜","堀裕子","高森藍子","十時愛梨","星輝子"],"name":"ゼッケンズ"},{"members":["中野有香","一ノ瀬志希","五十嵐響子","櫻井桃華","宮本フレデリカ"],"name":"la Roseraie"},{"members":["二宮飛鳥","橘ありす","鷺沢文香","塩見周子","速水奏"],"name":"CAERULA"},{"members":["市原仁奈","姫川友紀","片桐早苗","大槻唯","相葉夕美"],"name":"サンフラワー"},{"members":["新田美波","アナスタシア"],"name":"LOVE LAIKA"},{"members":["双葉杏","緒方智絵里","三村かな子"],"name":"CANDY ISLAND"},{"members":["諸星きらり","城ヶ崎莉嘉","赤城みりあ"],"name":"凸レーション"},{"members":["前川みく","多田李衣菜"],"name":"＊(Asterisk)"}];
+
+</script>
+<script>
+"use strict";
+
+// ===== データ =====
+// data.js が window.IDOLS / window.UNITS を定義する
+const IDOLS = window.IDOLS || [];
+const UNITS = window.UNITS || [];
+const TYPE_LABEL = { cute: "キュート", cool: "クール", passion: "パッション" };
+const TYPE_COLOR = { cute: "#f06ba8", cool: "#4a90d9", passion: "#f08a3c" };
+
+const SOLO_POOL = IDOLS.map((i) => ({
+  key: `solo:${i.name}`,
+  kind: "solo",
+  name: i.name,
+  type: i.type,
+  members: [i.name],
+}));
+const UNIT_POOL = UNITS.map((u) => ({
+  key: `unit:${u.name}`,
+  kind: "unit",
+  name: u.name,
+  type: null,
+  members: u.members.slice(),
+}));
+const ALL_POOL = SOLO_POOL.concat(UNIT_POOL);
+
+// ===== 状態 =====
+let mode = "mix"; // mix | solo | unit
+let slots = []; // { entry, title, artist, reason, artwork, appleMusicUrl }
+
+const HINTS = [
+  "声質が近いアーティストの曲は？",
+  "歌詞の主人公像が重なる曲は？",
+  "あえて真逆のイメージの曲だとどうなる？",
+  "ライブで盛り上がる定番曲を歌わせたら？",
+  "ソロ曲の世界観と地続きな曲は？",
+  "ユニットの人数に合うハモリのある曲は？",
+  "季節や記念日に寄せた曲は？",
+  "アニソンタイアップ曲から選ぶなら？",
+  "バラードで聴かせるならどの曲？",
+  "ダンスが映える曲は？",
+];
+
+// ===== ユーティリティ =====
+function poolFor(m) {
+  if (m === "solo") return SOLO_POOL;
+  if (m === "unit") return UNIT_POOL;
+  return SOLO_POOL.concat(UNIT_POOL);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// ===== 抽選 =====
+// 同じアイドルが1回の抽選で重複しない（ユニットのメンバー同士も含む）
+function drawFive() {
+  const pool = shuffle(poolFor(mode));
+  const used = new Set();
+  const picked = [];
+  for (const entry of pool) {
+    if (picked.length >= 5) break;
+    if (entry.members.some((m) => used.has(m))) continue;
+    entry.members.forEach((m) => used.add(m));
+    picked.push(entry);
+  }
+  slots = picked.map((entry) => ({
+    entry, title: "", artist: "", reason: "", artwork: "", appleMusicUrl: "",
+  }));
+  render();
+  save();
+}
+
+function reroll(index) {
+  const used = new Set();
+  slots.forEach((s, i) => {
+    if (i !== index) s.entry.members.forEach((m) => used.add(m));
+  });
+  const pool = shuffle(poolFor(mode)).filter(
+    (e) => e.name !== slots[index].entry.name && !e.members.some((m) => used.has(m))
+  );
+  if (!pool.length) return;
+  slots[index] = {
+    entry: pool[0], title: "", artist: "", reason: "", artwork: "", appleMusicUrl: "",
+  };
+  render();
+  save();
+}
+
+// ===== 自分で選ぶ（ピッカー） =====
+let pickerIndex = -1;
+let pickerFilter = "all"; // all | solo | unit
+
+function entryKey(entry) {
+  return entry.key || `${entry.kind}:${entry.name}`;
+}
+// 検索用に表記をそろえる（ひらがな→カタカナ、全角英数→半角、空白除去、小文字化）
+function normalizeSearch(s) {
+  return String(s ?? "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+    .replace(/[\s・･]/g, "");
+}
+// 他の枠で使われているアイドル → その枠の組名
+function usedByOtherSlots(index) {
+  const used = new Map();
+  slots.forEach((s, i) => {
+    if (i === index) return;
+    s.entry.members.forEach((m) => used.set(m, s.entry.name));
+  });
+  return used;
+}
+// 候補一覧を返す。各候補に conflict（重複するアイドル名の配列）と
+// conflictWith（重複先の組名）、isCurrent を付ける
+function pickerCandidates(query, filter, index) {
+  const q = normalizeSearch(query);
+  const used = usedByOtherSlots(index);
+  const currentKey = slots[index] ? entryKey(slots[index].entry) : "";
+  const scored = [];
+  for (const entry of ALL_POOL) {
+    if (filter !== "all" && entry.kind !== filter) continue;
+    let score = 3;
+    if (q) {
+      const name = normalizeSearch(entry.name);
+      const memberHit = entry.members.some((m) => normalizeSearch(m).includes(q));
+      if (name.startsWith(q)) score = 0;
+      else if (name.includes(q)) score = 1;
+      else if (memberHit) score = 2;
+      else continue;
+    }
+    const conflict = entry.members.filter((m) => used.has(m));
+    scored.push({
+      entry,
+      score,
+      conflict,
+      conflictWith: conflict.length ? used.get(conflict[0]) : "",
+      isCurrent: entryKey(entry) === currentKey,
+    });
+  }
+  scored.sort((a, b) => a.score - b.score);
+  return scored;
+}
+
+function renderPickerList() {
+  const query = document.getElementById("pickerInput").value;
+  const candidates = pickerCandidates(query, pickerFilter, pickerIndex);
+  document.getElementById("pickerCount").textContent =
+    `${candidates.length}組が候補です` +
+    (query.trim() ? `（「${query.trim()}」で検索中）` : "");
+  const list = document.getElementById("pickerList");
+  if (!candidates.length) {
+    list.innerHTML = `<p class="picker-empty">見つかりませんでした。名前の一部でも検索できます。</p>`;
+    return;
+  }
+  list.innerHTML = candidates.map((c) => {
+    const e = c.entry;
+    const sub = e.kind === "solo"
+      ? `ソロ（${TYPE_LABEL[e.type]}）`
+      : `ユニット：${esc(e.members.join(" / "))}`;
+    const state = c.isCurrent
+      ? `<span class="picker-state current">現在の選択</span>`
+      : c.conflict.length
+        ? `<span class="picker-state conflict">${esc(c.conflict.join("・"))}は「${esc(c.conflictWith)}」で使用中</span>`
+        : "";
+    const disabled = c.isCurrent || c.conflict.length > 0;
+    return `
+      <button type="button" class="picker-item${disabled ? " disabled" : ""}"
+        data-picker-key="${esc(entryKey(e))}" ${disabled ? "disabled" : ""}>
+        <span class="picker-item-main">
+          <span class="picker-item-name">${esc(e.name)}${badgeHtml(e)}</span>
+          <span class="picker-item-sub">${sub}</span>
+        </span>
+        ${state}
+      </button>`;
+  }).join("");
+  list.querySelectorAll("[data-picker-key]:not([disabled])").forEach((btn) => {
+    btn.addEventListener("click", () => chooseEntry(btn.dataset.pickerKey));
+  });
+}
+
+function openPicker(index) {
+  pickerIndex = index;
+  pickerFilter = "all";
+  document.querySelectorAll("[data-picker-filter]").forEach((btn) =>
+    btn.classList.toggle("active", btn.dataset.pickerFilter === pickerFilter));
+  document.getElementById("pickerTitle").textContent = `${index + 1}枠目を自分で選ぶ`;
+  document.getElementById("pickerNote").textContent =
+    `ソロ${IDOLS.length}人＋ユニット${UNITS.length}組（計${ALL_POOL.length}組）から選べます。` +
+    "入力済みの曲はそのまま残ります。他の枠で使われているアイドルを含む組は選べません。";
+  document.getElementById("pickerInput").value = "";
+  renderPickerList();
+  document.getElementById("pickerOverlay").hidden = false;
+  document.body.classList.add("picker-open");
+  // スマホでキーボードがすぐ出ると一覧が見えにくいので、少し遅らせてフォーカス
+  setTimeout(() => document.getElementById("pickerInput").focus({ preventScroll: true }), 60);
+}
+function closePicker() {
+  document.getElementById("pickerOverlay").hidden = true;
+  document.body.classList.remove("picker-open");
+  pickerIndex = -1;
+}
+function chooseEntry(key) {
+  const entry = ALL_POOL.find((e) => entryKey(e) === key);
+  if (!entry || pickerIndex < 0) return;
+  // 念のため選択時点でも重複を再確認する
+  const used = usedByOtherSlots(pickerIndex);
+  if (entry.members.some((m) => used.has(m))) {
+    toast("他の枠で使われているアイドルを含むため選べません");
+    renderPickerList();
+    return;
+  }
+  const hadSong = Boolean(slots[pickerIndex].title.trim());
+  // 曲情報（曲名・アーティスト・理由・ジャケット等）は保持したまま組だけ差し替える
+  slots[pickerIndex] = { ...slots[pickerIndex], entry };
+  const index = pickerIndex;
+  closePicker();
+  render();
+  save();
+  toast(hadSong
+    ? `${index + 1}枠目を「${entry.name}」に変更しました（曲はそのまま）`
+    : `${index + 1}枠目を「${entry.name}」に変更しました`);
+}
+
+// ===== 描画 =====
+function badgeHtml(entry) {
+  if (entry.kind === "solo") {
+    return `<span class="badge ${entry.type}">${TYPE_LABEL[entry.type]}</span>`;
+  }
+  return `<span class="badge unit">ユニット</span>`;
+}
+function subHtml(entry) {
+  if (entry.kind === "solo") return "ソロ";
+  return esc(entry.members.join(" / "));
+}
+
+function render() {
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = slots.map((s, i) => `
+    <article class="card" data-index="${i}">
+      <div class="card-head">
+        <div class="card-num ${s.entry.type || ""}">${i + 1}</div>
+        <div class="card-title">
+          <p class="card-name">${esc(s.entry.name)}${badgeHtml(s.entry)}</p>
+          <p class="card-sub">${subHtml(s.entry)}</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="reroll" data-reroll="${i}">引き直す</button>
+          <button type="button" class="pick-btn" data-pick="${i}">自分で選ぶ</button>
+        </div>
+      </div>
+      <div class="song-row">
+        <div class="jacket" data-jacket>${s.artwork ? `<img src="${esc(s.artwork)}" alt="">` : "ジャケット"}</div>
+        <div class="fields">
+          <div class="field">
+            <label for="title-${i}">カバーしてほしい曲（検索できます）</label>
+            <input id="title-${i}" data-field="title" type="text" autocomplete="off"
+              placeholder="曲名やアーティスト名を入力" value="${esc(s.title)}">
+            <div class="suggest" data-suggest></div>
+          </div>
+          <div class="field">
+            <label for="artist-${i}">オリジナルアーティスト</label>
+            <input id="artist-${i}" data-field="artist" type="text" autocomplete="off"
+              placeholder="アーティスト名" value="${esc(s.artist)}">
+          </div>
+          <div class="field">
+            <label for="reason-${i}">ひとこと理由（任意）</label>
+            <textarea id="reason-${i}" data-field="reason" rows="1"
+              placeholder="なぜこの曲がぴったり？">${esc(s.reason)}</textarea>
+          </div>
+          <div class="apple-link" data-apple>${s.appleMusicUrl
+            ? `<a href="${esc(s.appleMusicUrl)}" target="_blank" rel="noopener">Apple Musicで聴く</a>`
+            : ""}</div>
+        </div>
+      </div>
+      <div class="stats-box" data-stats hidden></div>
+      <div class="hint-row">
+        <button type="button" class="hint-btn" data-hint="${i}">考えるヒント</button>
+        <span class="hint-text" data-hint-text></span>
+      </div>
+    </article>`).join("");
+
+  wrap.querySelectorAll("[data-reroll]").forEach((btn) => {
+    btn.addEventListener("click", () => reroll(Number(btn.dataset.reroll)));
+  });
+  wrap.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => openPicker(Number(btn.dataset.pick)));
+  });
+  wrap.querySelectorAll("[data-hint]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".card");
+      card.querySelector("[data-hint-text]").textContent =
+        HINTS[Math.floor(Math.random() * HINTS.length)];
+    });
+  });
+  wrap.querySelectorAll(".card").forEach((card) => {
+    const index = Number(card.dataset.index);
+    card.querySelectorAll("[data-field]").forEach((input) => {
+      input.addEventListener("input", () => {
+        slots[index][input.dataset.field] = input.value;
+        if (input.dataset.field === "title" || input.dataset.field === "artist") {
+          // 手入力に切り替えたら検索で入ったジャケット/リンクは外す
+          if (slots[index].artwork && input.dataset.field === "title") {
+            slots[index].artwork = "";
+            slots[index].appleMusicUrl = "";
+            slots[index].trackId = "";
+            card.querySelector("[data-jacket]").innerHTML = "ジャケット";
+            card.querySelector("[data-apple]").innerHTML = "";
+          }
+        }
+        renderSheet();
+        save();
+      });
+    });
+    attachSearch(card, index);
+  });
+  renderSheet();
+  refreshStats();
+}
+
+function renderSheet() {
+  const list = document.getElementById("sheetList");
+  list.innerHTML = slots.map((s) => {
+    const song = s.title
+      ? `<span class="song">「${esc(s.title)}」</span>${s.artist ? ` / ${esc(s.artist)}` : ""}` +
+        (s.appleMusicUrl ? ` <a href="${esc(s.appleMusicUrl)}" target="_blank" rel="noopener">Apple Music</a>` : "")
+      : `<span class="empty">まだ選んでいません</span>`;
+    const reason = s.reason ? `<div class="reason">${esc(s.reason)}</div>` : "";
+    return `<li><span class="who">${esc(s.entry.name)}</span> → ${song}${reason}</li>`;
+  }).join("");
+  const done = slots.filter((s) => s.title.trim()).length;
+  document.getElementById("progress").textContent = `${done} / 5 曲`;
+  updateShareLink();
+  updateRecordButton(done);
+}
+
+function summaryText() {
+  const lines = ["FIVE COVER SONGS at CINDERELLA GIRLS", ""];
+  slots.forEach((s, i) => {
+    lines.push(`${i + 1}. ${s.entry.name} → 「${s.title || "（未定）"}」${s.artist ? ` / ${s.artist}` : ""}`);
+    if (s.reason) lines.push(`   ${s.reason}`);
+  });
+  return lines.join("\n");
+}
+
+function updateShareLink() {
+  const text = summaryText() + "\n#FIVE_COVER_SONGS";
+  document.getElementById("xShare").href =
+    "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+}
+
+
+// ===== みんなの選曲集計（/api/stats） =====
+// DB未連携・API未配置の間は enabled:false / 404 となり、静かに非表示になる。
+let statsEnabled = null; // null=未確認 true/false
+let statsByKey = {}; // entryKey -> [{title, artist, count}]
+let lastRecordedSig = "";
+let statsTimer = null;
+
+function trackIdFromUrl(url) {
+  const m = String(url || "").match(/[?&]i=(\d+)/) || String(url || "").match(/\/(\d+)(?:[?#]|$)/);
+  return m ? m[1] : "";
+}
+function picksSignature() {
+  return slots.map((s) => entryKey(s.entry) + "=" + s.title.trim() + "/" + s.artist.trim()).join("|");
+}
+function updateRecordButton(done) {
+  const row = document.getElementById("recordRow");
+  const btn = document.getElementById("recordBtn");
+  if (!row || !btn) return;
+  row.hidden = statsEnabled !== true;
+  const already = picksSignature() === lastRecordedSig;
+  btn.disabled = done < 5 || already;
+  btn.textContent = already
+    ? "記録済みです。ありがとう！"
+    : done < 5
+      ? `あと${5 - done}曲選ぶと記録できます`
+      : "この5組をみんなの集計に記録する";
+}
+function renderStatsBoxes() {
+  document.querySelectorAll(".card").forEach((card) => {
+    const index = Number(card.dataset.index);
+    const box = card.querySelector("[data-stats]");
+    if (!box || !slots[index]) return;
+    const list = statsByKey[entryKey(slots[index].entry)] || [];
+    const shown = list.filter((x) => x.title && x.count > 0).slice(0, 3);
+    if (statsEnabled !== true || !shown.length) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML =
+      `<p class="stats-title">みんなの選曲</p><ol class="stats-list">` +
+      shown.map((x) =>
+        `<li><span class="stats-song">「${esc(x.title)}」${x.artist ? ` / ${esc(x.artist)}` : ""}</span>` +
+        `<span class="stats-count">${x.count}票</span></li>`).join("") +
+      `</ol>`;
+  });
+}
+async function fetchStats() {
+  if (!slots.length) return;
+  const keys = slots.map((s) => entryKey(s.entry));
+  try {
+    const res = await fetch("/api/stats?keys=" + encodeURIComponent(keys.join(",")));
+    if (!res.ok) throw new Error("status " + res.status);
+    const data = await res.json();
+    statsEnabled = data.enabled === true;
+    if (statsEnabled) statsByKey = Object.assign({}, statsByKey, data.stats || {});
+  } catch (e) {
+    statsEnabled = false; // API未配置など。集計だけ静かに無効化
+  }
+  renderStatsBoxes();
+  updateRecordButton(slots.filter((x) => x.title.trim()).length);
+}
+function refreshStats() {
+  clearTimeout(statsTimer);
+  statsTimer = setTimeout(fetchStats, 150);
+}
+async function recordPicks() {
+  const btn = document.getElementById("recordBtn");
+  const picks = slots.map((s) => ({
+    key: entryKey(s.entry),
+    name: s.entry.name,
+    title: s.title.trim(),
+    artist: s.artist.trim(),
+    trackId: s.trackId || trackIdFromUrl(s.appleMusicUrl),
+  }));
+  btn.disabled = true;
+  btn.textContent = "記録中…";
+  try {
+    const res = await fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ picks }),
+    });
+    if (!res.ok) throw new Error("status " + res.status);
+    const data = await res.json();
+    if (data.enabled !== true) throw new Error("disabled");
+    lastRecordedSig = picksSignature();
+    toast(data.duplicate ? "同じ内容は記録済みです" : "みんなの集計に記録しました");
+    fetchStats();
+  } catch (e) {
+    toast("記録できませんでした。時間をおいて試してください");
+    updateRecordButton(slots.filter((x) => x.title.trim()).length);
+  }
+}
+
+// ===== 曲検索（自サイトの /api/search 経由） =====
+const searchCache = new Map();
+function attachSearch(card, index) {
+  const input = card.querySelector('[data-field="title"]');
+  const box = card.querySelector("[data-suggest]");
+  let timer = null;
+  let seq = 0;
+  let items = [];
+  let selected = -1;
+
+  function close() { box.classList.remove("open"); selected = -1; }
+  function open(html) { box.innerHTML = html; box.classList.add("open"); }
+
+  function pick(item) {
+    slots[index].title = item.title;
+    slots[index].artist = item.artist;
+    slots[index].artwork = item.artwork || "";
+    slots[index].appleMusicUrl = item.appleMusicUrl || "";
+    slots[index].trackId = trackIdFromUrl(item.appleMusicUrl);
+    input.value = item.title;
+    card.querySelector('[data-field="artist"]').value = item.artist;
+    card.querySelector("[data-jacket]").innerHTML = item.artwork
+      ? `<img src="${esc(item.artwork)}" alt="">` : "ジャケット";
+    card.querySelector("[data-apple]").innerHTML = item.appleMusicUrl
+      ? `<a href="${esc(item.appleMusicUrl)}" target="_blank" rel="noopener">Apple Musicで聴く</a>` : "";
+    close();
+    renderSheet();
+    save();
+  }
+
+  async function search(q) {
+    const mySeq = ++seq;
+    if (searchCache.has(q)) {
+      show(searchCache.get(q));
+      return;
+    }
+    open(`<div class="suggest-msg">検索中…</div>`);
+    try {
+      const res = await fetch("/api/search?q=" + encodeURIComponent(q));
+      if (!res.ok) throw new Error("status " + res.status);
+      const data = await res.json();
+      if (mySeq !== seq) return;
+      searchCache.set(q, data.results || []);
+      show(data.results || []);
+    } catch (e) {
+      if (mySeq !== seq) return;
+      open(`<div class="suggest-msg">検索できませんでした。通信環境を確認してください。
+        <button type="button" data-retry>もう一度検索する</button></div>`);
+      box.querySelector("[data-retry]").addEventListener("click", () => search(q));
+    }
+  }
+
+  function show(results) {
+    items = results;
+    selected = -1;
+    if (!results.length) {
+      open(`<div class="suggest-msg">候補が見つかりませんでした。そのまま手入力でも使えます。</div>`);
+      return;
+    }
+    open(results.map((r, i) => `
+      <button type="button" class="suggest-item" data-i="${i}">
+        ${r.artwork ? `<img src="${esc(r.artwork)}" alt="">` : `<img alt="">`}
+        <span>
+          <span class="suggest-title">${esc(r.title)}</span><br>
+          <span class="suggest-artist">${esc(r.artist)}${r.album ? ` / ${esc(r.album)}` : ""}</span>
+        </span>
+      </button>`).join(""));
+    box.querySelectorAll(".suggest-item").forEach((btn) => {
+      btn.addEventListener("mousedown", (ev) => {
+        ev.preventDefault();
+        pick(items[Number(btn.dataset.i)]);
+      });
+    });
+  }
+
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (!q) { close(); return; }
+    timer = setTimeout(() => search(q), 400); // デバウンス
+  });
+  input.addEventListener("keydown", (ev) => {
+    if (!box.classList.contains("open") || !items.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      selected = ev.key === "ArrowDown"
+        ? Math.min(selected + 1, items.length - 1)
+        : Math.max(selected - 1, 0);
+      box.querySelectorAll(".suggest-item").forEach((el, i) =>
+        el.classList.toggle("selected", i === selected));
+    } else if (ev.key === "Enter" && selected >= 0) {
+      ev.preventDefault();
+      pick(items[selected]);
+    } else if (ev.key === "Escape") {
+      close();
+    }
+  });
+  input.addEventListener("blur", () => setTimeout(close, 150));
+}
+
+// ===== PNG保存 =====
+function loadImage(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const chars = Array.from(text);
+  let line = "";
+  let lines = 0;
+  for (const ch of chars) {
+    if (ctx.measureText(line + ch).width > maxWidth && line) {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+      lines++;
+      if (lines >= maxLines) return y;
+      line = ch;
+    } else {
+      line += ch;
+    }
+  }
+  if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+  return y;
+}
+
+async function savePng() {
+  const W = 1200;
+  const rowH = 168;
+  const headH = 230;
+  const footH = 90;
+  const H = headH + rowH * 5 + footH;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, "#fdf3f6");
+  bgGrad.addColorStop(0.5, "#fdfaf6");
+  bgGrad.addColorStop(1, "#fdf4ea");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 3つの輪っか（ほのかに光らせる）
+  const ringColors = [TYPE_COLOR.cute, TYPE_COLOR.cool, TYPE_COLOR.passion];
+  ringColors.forEach((color, i) => {
+    ctx.save();
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.arc(W / 2 - 64 + i * 64, 74, 40, 0, Math.PI * 2);
+    ctx.lineWidth = 11;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.restore();
+  });
+  // キラキラ
+  ctx.fillStyle = "#f2c14e";
+  ctx.font = "26px sans-serif";
+  ctx.fillText("✦", W / 2 - 196, 58);
+  ctx.font = "18px sans-serif";
+  ctx.fillText("✦", W / 2 + 178, 104);
+
+  ctx.fillStyle = "#2b2430";
+  ctx.textAlign = "center";
+  ctx.font = "800 44px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+  ctx.fillText("FIVE COVER SONGS", W / 2, 168);
+  // 3色のライン
+  ringColors.forEach((color, i) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(W / 2 - 90 + i * 60, 182, 60, 5);
+  });
+  ctx.fillStyle = "#7a7186";
+  ctx.font = "600 24px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+  ctx.fillText("a t   C I N D E R E L L A   G I R L S", W / 2, 216);
+  ctx.textAlign = "left";
+
+  const images = await Promise.all(slots.map((s) => loadImage(s.artwork)));
+
+  slots.forEach((s, i) => {
+    const y = headH + i * rowH;
+    // カード背景
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#eadfd2";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(48, y + 10, W - 96, rowH - 20, 20);
+    ctx.fill();
+    ctx.stroke();
+    // 番号
+    ctx.beginPath();
+    ctx.arc(104, y + rowH / 2, 26, 0, Math.PI * 2);
+    ctx.fillStyle = s.entry.type ? TYPE_COLOR[s.entry.type] : "#8a7f9c";
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = "800 26px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(String(i + 1), 104, y + rowH / 2 + 9);
+    ctx.textAlign = "left";
+    // ジャケット
+    const jx = W - 48 - 116;
+    if (images[i]) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(jx, y + 26, 116, 116, 14);
+      ctx.clip();
+      ctx.drawImage(images[i], jx, y + 26, 116, 116);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#f3ece4";
+      ctx.beginPath();
+      ctx.roundRect(jx, y + 26, 116, 116, 14);
+      ctx.fill();
+    }
+    const textW = jx - 160;
+    ctx.fillStyle = "#2b2430";
+    ctx.font = "800 32px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+    ctx.fillText(s.entry.name, 152, y + 56, textW);
+    ctx.font = "700 28px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+    const songLine = s.title
+      ? `「${s.title}」${s.artist ? ` / ${s.artist}` : ""}`
+      : "（未定）";
+    ctx.fillStyle = s.title ? "#b3548f" : "#7a7186";
+    ctx.fillText(songLine, 152, y + 98, textW);
+    if (s.reason) {
+      ctx.fillStyle = "#7a7186";
+      ctx.font = "400 22px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+      wrapText(ctx, s.reason, 152, y + 132, textW, 28, 1);
+    }
+  });
+
+  ctx.fillStyle = "#7a7186";
+  ctx.font = "400 20px 'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("非公式ファンサイト / ジャケットはApple Musicの販促素材です", W / 2, H - 36);
+
+  const a = document.createElement("a");
+  a.download = "five-cover-songs.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+  toast("PNGを保存しました");
+}
+
+// ===== 保存・復元 =====
+function save() {
+  try {
+    localStorage.setItem("fcs-state", JSON.stringify({ mode, slots }));
+  } catch (e) { /* 保存できなくても動作は続ける */ }
+}
+function restore() {
+  try {
+    const raw = localStorage.getItem("fcs-state");
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.slots) || data.slots.length !== 5) return false;
+    mode = data.mode || "mix";
+    slots = data.slots;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ===== 初期化 =====
+function updatePoolNote() {
+  const n = poolFor(mode).length;
+  document.getElementById("poolNote").textContent =
+    `候補はソロ${IDOLS.length}人＋ユニット${UNITS.length}組（このモードでは${n}組から抽選）`;
+  document.querySelectorAll(".seg").forEach((btn) =>
+    btn.classList.toggle("active", btn.dataset.mode === mode));
+}
+
+document.querySelectorAll(".seg").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    updatePoolNote();
+    drawFive();
+  });
+});
+document.getElementById("drawBtn").addEventListener("click", drawFive);
+document.getElementById("recordBtn").addEventListener("click", recordPicks);
+document.getElementById("pngBtn").addEventListener("click", savePng);
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(summaryText());
+    toast("テキストをコピーしました");
+  } catch (e) {
+    toast("コピーできませんでした");
+  }
+});
+
+// ピッカーの操作
+document.getElementById("pickerClose").addEventListener("click", closePicker);
+document.getElementById("pickerOverlay").addEventListener("click", (ev) => {
+  if (ev.target.id === "pickerOverlay") closePicker();
+});
+document.getElementById("pickerInput").addEventListener("input", renderPickerList);
+document.querySelectorAll("[data-picker-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pickerFilter = btn.dataset.pickerFilter;
+    document.querySelectorAll("[data-picker-filter]").forEach((b) =>
+      b.classList.toggle("active", b === btn));
+    renderPickerList();
+  });
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && pickerIndex >= 0) closePicker();
+});
+
+updatePoolNote();
+if (restore()) {
+  updatePoolNote();
+  render();
+} else {
+  drawFive();
+}
+
+</script>
+</body>
+</html>
